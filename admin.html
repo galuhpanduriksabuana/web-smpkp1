@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin - SMP KP 1 Baleendah</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Pustaka WYSIWYG Editor untuk membuat Berita -->
+    <script src="https://cdn.ckeditor.com/ckeditor5/38.1.1/classic/ckeditor.js"></script>
+
+    <style>
+        * { font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+        body { background: #f8fafc; color: #334155; overflow: hidden; }
+        
+        /* Scrollbar Mewah */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Sidebar & Navigasi */
+        .sidebar { background: white; border-right: 1px solid #e2e8f0; z-index: 50; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; color: #64748b; border-radius: 10px; font-size: 13px; font-weight: 500; transition: all 0.2s ease; cursor: pointer; margin-bottom: 4px; }
+        .nav-item i { width: 20px; text-align: center; font-size: 15px; }
+        .nav-item:hover { background: #f1f5f9; color: #1e3a8a; }
+        .nav-item.active { background: #eff6ff; color: #2563eb; font-weight: 600; }
+        .nav-item.active i { color: #2563eb; }
+        .nav-header { font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin: 16px 0 8px 16px; }
+        
+        /* Form & Tabel */
+        .form-control { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 13px; outline: none; transition: all 0.2s; }
+        .form-control:focus { border-color: #2563eb; background: white; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .form-label { display: block; font-size: 11px; font-weight: 600; color: #64748b; margin-bottom: 6px; }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 800px; }
+        th { background: #f8fafc; color: #64748b; font-size: 12px; font-weight: 600; padding: 12px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+        td { padding: 12px 16px; color: #334155; font-size: 13px; border-bottom: 1px solid #f1f5f9; }
+        tr:hover td { background-color: #f8fafc; }
+        
+        /* Modal & Loader */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(2px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        .loader-wrap { position: fixed; inset: 0; background: rgba(255,255,255,0.9); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top: 4px solid #2563eb; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Tombol Elegan (Desain Sistem) */
+        .btn-primary { background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%); color: white; padding: 8px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; border: none; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3); }
+        .btn-accent { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); color: white; padding: 8px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; border: none; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2); }
+        .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(245, 158, 11, 0.3); }
+        .btn-secondary { background: white; color: #475569; padding: 8px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; border: 1px solid #cbd5e1; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; transform: translateY(-2px); }
+        
+        .btn-icon { width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-icon.edit { background: #e0e7ff; color: #4f46e5; }
+        .btn-icon.edit:hover { background: #c7d2fe; transform: scale(1.05); }
+        .btn-icon.delete { background: #fee2e2; color: #ef4444; }
+        .btn-icon.delete:hover { background: #fecaca; transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="loader" class="loader-wrap hidden">
+        <div class="spinner mb-3"></div>
+        <div id="loader-text" class="text-blue-600 font-semibold text-sm">Menyinkronkan data...</div>
+    </div>
+
+    <!-- Login Overlay -->
+    <div id="view-login" class="fixed inset-0 bg-gradient-to-br from-blue-900 to-indigo-900 flex items-center justify-center z-[900] p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-sm w-full mx-auto text-center">
+            <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-1">Super Admin</h2>
+            <p class="text-slate-500 text-sm mb-6">Portal Manajemen SMP KP 1</p>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <input type="password" id="login-password" class="form-control text-center text-lg tracking-widest" placeholder="••••••••" required>
+                <button type="submit" class="btn-primary w-full justify-center !py-3">Otorisasi Masuk <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <p class="text-[10px] text-slate-400 mt-6"><i class="fas fa-lock mr-1"></i> Terenkripsi & Terhubung ke GAS</p>
+        </div>
+    </div>
+
+    <!-- Backdrop Sidebar Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <div class="flex h-screen w-full relative overflow-hidden">
+        
+        <!-- Header Mobile -->
+        <div class="lg:hidden fixed top-0 left-0 w-full h-16 bg-white border-b border-gray-200 z-30 flex items-center justify-between px-4">
+            <div class="font-bold text-blue-800 flex items-center gap-2"><i class="fas fa-laptop-code"></i> Admin Panel</div>
+            <button onclick="toggleSidebar()" class="text-slate-600 text-xl p-2"><i class="fas fa-bars"></i></button>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 w-64 transform -translate-x-full lg:translate-x-0 lg:static flex flex-col justify-between h-full shadow-lg lg:shadow-none z-50">
+            <div class="overflow-y-auto h-full p-4">
+                <div class="flex items-center gap-3 px-2 py-2 mb-6">
+                    <div class="w-10 h-10 bg-blue-800 rounded-xl flex items-center justify-center text-white font-bold shadow-md">KP</div>
+                    <div>
+                        <h1 class="font-bold text-sm text-slate-800 leading-tight">Master Control</h1>
+                        <span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold">Online</span>
+                    </div>
+                </div>
+
+                <nav class="space-y-1">
+                    <div class="nav-header">Utama</div>
+                    <div onclick="switchView('dashboard')" id="nav-dashboard" class="nav-item active"><i class="fas fa-home"></i> Dashboard</div>
+                    
+                    <div class="nav-header mt-4">Manajemen Konten</div>
+                    <div onclick="switchView('berita')" id="nav-berita" class="nav-item"><i class="fas fa-newspaper"></i> Kelola Berita</div>
+                    <div onclick="switchView('pengumuman')" id="nav-pengumuman" class="nav-item"><i class="fas fa-bullhorn"></i> Pengumuman</div>
+                    <div onclick="alert('Modul ini akan dibuka pada rilis penuh.')" class="nav-item"><i class="fas fa-images"></i> Galeri & Media</div>
+                    <div onclick="alert('Modul ini akan dibuka pada rilis penuh.')" class="nav-item"><i class="fas fa-chalkboard-teacher"></i> Guru & Tendik</div>
+
+                    <div class="nav-header mt-4">Sistem SPMB</div>
+                    <div onclick="switchView('spmb')" id="nav-spmb" class="nav-item"><i class="fas fa-user-graduate"></i> Data Pendaftar</div>
+                    <div onclick="switchView('keuangan')" id="nav-keuangan" class="nav-item"><i class="fas fa-wallet"></i> Keuangan SPMB</div>
+                    
+                    <div class="nav-header mt-4">Konfigurasi</div>
+                    <div onclick="switchView('pengaturan')" id="nav-pengaturan" class="nav-item"><i class="fas fa-cogs"></i> Pengaturan Web</div>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-slate-100">
+                <button onclick="promptLogout()" class="w-full flex items-center gap-3 text-red-500 hover:bg-red-50 p-3 rounded-xl transition text-sm font-semibold">
+                    <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center"><i class="fas fa-power-off"></i></div> Keluar Sistem
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-slate-50 pt-16 lg:pt-0 scroll-smooth" id="main-content">
+            
+            <!-- VIEW: DASHBOARD -->
+            <section id="view-dashboard" class="p-6 space-y-6 max-w-7xl mx-auto w-full">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Selamat Datang, Admin! 👋</h2>
+                        <p class="text-sm text-slate-500">Ringkasan aktivitas dan status portal digital hari ini.</p>
+                    </div>
+                    <div class="text-sm font-semibold text-slate-500 bg-white px-4 py-2 border border-slate-200 rounded-lg shadow-sm">
+                        <i class="fas fa-clock text-blue-500 mr-2"></i> <span id="realtime-clock">00:00:00</span>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 border-l-4 border-l-blue-500">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl"><i class="fas fa-newspaper"></i></div>
+                        <div><span class="text-[11px] font-bold text-slate-400 uppercase">Artikel Berita</span><span class="text-2xl font-bold text-slate-800 block" id="stat-berita">0</span></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 border-l-4 border-l-green-500">
+                        <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl"><i class="fas fa-user-plus"></i></div>
+                        <div><span class="text-[11px] font-bold text-slate-400 uppercase">Pendaftar SPMB</span><span class="text-2xl font-bold text-slate-800 block" id="stat-spmb">0</span></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 border-l-4 border-l-amber-500">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl"><i class="fas fa-images"></i></div>
+                        <div><span class="text-[11px] font-bold text-slate-400 uppercase">Media Galeri</span><span class="text-2xl font-bold text-slate-800 block" id="stat-galeri">12</span></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 border-l-4 border-l-purple-500">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl"><i class="fas fa-wallet"></i></div>
+                        <div><span class="text-[11px] font-bold text-slate-400 uppercase">Pemasukan Hari Ini</span><span class="text-lg font-bold text-slate-800 block" id="stat-uang">Rp 0</span></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b pb-2">Log Aktivitas Terbaru</h3>
+                        <div class="space-y-4" id="dashboard-logs">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b pb-2">Pengumuman Aktif di Beranda</h3>
+                        <div id="dashboard-pengumuman" class="bg-blue-50 border border-blue-200 p-4 rounded-xl">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: KELOLA BERITA -->
+            <section id="view-berita" class="p-6 space-y-6 max-w-7xl mx-auto w-full hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Manajemen Berita</h2>
+                        <p class="text-sm text-slate-500">Buat dan kelola artikel untuk website publik.</p>
+                    </div>
+                    <button onclick="openModalBerita()" class="btn-primary"><i class="fas fa-plus"></i> Tulis Berita Baru</button>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex gap-4">
+                    <div class="relative flex-1">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" class="form-control !pl-9" placeholder="Cari judul berita...">
+                    </div>
+                    <select class="form-control !w-40">
+                        <option value="">Semua Status</option>
+                        <option value="Publish">Publish</option>
+                        <option value="Draft">Draft</option>
+                    </select>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto w-full">
+                        <table class="w-full">
+                            <thead>
+                                <tr>
+                                    <th class="w-16">ID</th>
+                                    <th>Judul Artikel</th>
+                                    <th>Kategori</th>
+                                    <th>Tanggal Publish</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-berita-body">
+                                <tr><td colspan="6" class="text-center py-8 text-slate-400">Memuat data berita...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: SPMB (Terintegrasi dari konsep sebelumnya) -->
+            <section id="view-spmb" class="p-6 space-y-6 max-w-7xl mx-auto w-full hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Data Pendaftar SPMB</h2>
+                        <p class="text-sm text-slate-500">Database penerimaan murid baru terpusat.</p>
+                    </div>
+                    <button class="btn-accent"><i class="fas fa-file-excel"></i> Export Excel</button>
+                </div>
+                
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto w-full">
+                        <table class="w-full">
+                            <thead>
+                                <tr>
+                                    <th>No Urut</th>
+                                    <th>Nama Siswa</th>
+                                    <th>Asal Sekolah</th>
+                                    <th>Status Seleksi</th>
+                                    <th class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-spmb-body">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: PENGATURAN -->
+            <section id="view-pengaturan" class="p-6 space-y-6 max-w-7xl mx-auto w-full hidden">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Pengaturan Portal</h2>
+                    <p class="text-sm text-slate-500">Konfigurasi dinamis website dan sistem SPMB.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b pb-2"><i class="fas fa-globe text-blue-500 mr-2"></i> Identitas Website</h3>
+                        <form class="space-y-4">
+                            <div><label class="form-label">Nama Institusi</label><input type="text" class="form-control" value="SMP KP 1 Baleendah"></div>
+                            <div><label class="form-label">Nama Kepala Sekolah</label><input type="text" class="form-control" value="Sutisna, S.Pd"></div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="form-label">Email Kontak</label><input type="email" class="form-control" value="info@smpkp1.sch.id"></div>
+                                <div><label class="form-label">No WhatsApp</label><input type="text" class="form-control" value="628123456789"></div>
+                            </div>
+                            <button type="button" class="btn-primary mt-2">Simpan Perubahan</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: TULIS BERITA -->
+    <div id="modal-berita" class="modal-overlay">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+            <div class="px-6 py-4 bg-blue-800 text-white flex justify-between items-center">
+                <h3 class="font-bold"><i class="fas fa-edit mr-2"></i> Editor Berita</h3>
+                <button onclick="closeModal('modal-berita')" class="text-white hover:text-red-300 transition"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2"><label class="form-label">Judul Berita</label><input type="text" id="form-berita-judul" class="form-control" placeholder="Masukkan judul menarik..."></div>
+                    <div><label class="form-label">Kategori</label>
+                        <select class="form-control" id="form-berita-kategori">
+                            <option>Akademik</option><option>Ekstrakurikuler</option><option>Pengumuman</option>
+                        </select>
+                    </div>
+                </div>
+                <div><label class="form-label">URL Cover Gambar (Google Drive)</label><input type="text" class="form-control" placeholder="https://drive.google.com/file/d/..."></div>
+                <div>
+                    <label class="form-label">Isi Berita</label>
+                    <div id="editor-container" class="border border-slate-200 rounded-lg min-h-[200px]"></div>
+                </div>
+                <div class="flex items-center gap-2 mt-4">
+                    <input type="checkbox" id="form-berita-publish" checked>
+                    <label for="form-berita-publish" class="text-sm font-medium text-slate-700">Langsung Publish ke Website</label>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-slate-100 flex justify-end gap-2 bg-slate-50">
+                <button onclick="closeModal('modal-berita')" class="btn-secondary">Batal</button>
+                <button onclick="saveBerita()" class="btn-primary">Simpan Artikel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: LOGOUT -->
+    <div id="modal-logout" class="modal-overlay">
+        <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm w-full text-center">
+            <div class="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-sign-out-alt"></i></div>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">Keluar Sistem?</h3>
+            <p class="text-sm text-slate-500 mb-6">Sesi keamanan Anda akan diakhiri.</p>
+            <div class="flex gap-2">
+                <button onclick="closeModal('modal-logout')" class="btn-secondary flex-1">Batal</button>
+                <button onclick="confirmLogout()" class="btn-primary !bg-red-500 !shadow-red-500/30 flex-1 justify-center">Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. GLOBAL STATE & KONFIGURASI API ---
+        // Ganti URL ini nanti dengan URL Google Apps Script dari Tahap 6.
+        const API_URL = "https://script.google.com/macros/s/AKfycbxYv7liPlUyBD_uL6azG99XJ2s8ClZ-3ls6edQm8SCdbZHEqjRt7uCyBbUj80wIUFMt/exec"; 
+        let adminToken = sessionStorage.getItem('admin_token') || null;
+        let ckEditorInstance;
+
+        // Database Simulasi (Mock) untuk keperluan UI Preview
+        let mockDB = {
+            berita: [
+                { id: "BRT-001", judul: "Peringatan Hari Guru Nasional", kategori: "Kegiatan", tgl: "14 Jul 2026", status: "Publish" },
+                { id: "BRT-002", judul: "Jadwal Ujian Semester Ganjil", kategori: "Akademik", tgl: "10 Jul 2026", status: "Draft" }
+            ],
+            spmb: [
+                { id: "SPMB-001", urut: "001", nama: "Anisa Rahma", asal: "SDN 1 Baleendah", status: "Diterima" },
+                { id: "SPMB-002", urut: "002", nama: "Budi Cahyono", asal: "MI Al-Falah", status: "Menunggu" }
+            ],
+            pengumuman: { judul: "Pendaftaran SPMB Gelombang 1 Dibuka!", status: "Aktif" },
+            log: [
+                { waktu: "08:15", aksi: "Admin Utama login ke sistem." },
+                { waktu: "09:30", aksi: "Memperbarui artikel BRT-001." }
+            ]
+        };
+
+        // --- 2. SISTEM ROUTING SPA ---
+        const views = ['dashboard', 'berita', 'spmb', 'keuangan', 'pengaturan'];
+        function switchView(viewId) {
+            views.forEach(v => {
+                document.getElementById('view-' + v)?.classList.add('hidden');
+                document.getElementById('nav-' + v)?.classList.remove('active');
+            });
+            document.getElementById('view-' + viewId)?.classList.remove('hidden');
+            document.getElementById('nav-' + viewId)?.classList.add('active');
+            
+            // Tutup sidebar di mobile
+            if(window.innerWidth < 1024) toggleSidebar();
+            
+            // Render data sesuai halaman
+            if(viewId === 'dashboard') loadDashboard();
+            if(viewId === 'berita') loadBerita();
+            if(viewId === 'spmb') loadSPMB();
+        }
+
+        // --- 3. SISTEM AUTENTIKASI ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('login-password').value;
+            
+            document.getElementById('loader').classList.remove('hidden');
+            document.getElementById('loader-text').innerText = "Memverifikasi Kredensial...";
+            
+            // Simulasi proses ke Backend API
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                if(pass === 'admin') {
+                    sessionStorage.setItem('admin_token', 'TOKEN_SIMULASI_123');
+                    adminToken = 'TOKEN_SIMULASI_123';
+                    document.getElementById('view-login').style.display = 'none';
+                    
+                    // Inisialisasi Sistem
+                    startRealtimeClock();
+                    switchView('dashboard');
+                    initEditor(); // Init CKEditor
+                } else {
+                    alert("Akses Ditolak! Password salah. (Gunakan: admin)");
+                }
+            }, 1000);
+        }
+
+        function promptLogout() { document.getElementById('modal-logout').classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function confirmLogout() {
+            sessionStorage.removeItem('admin_token');
+            adminToken = null;
+            closeModal('modal-logout');
+            document.getElementById('view-login').style.display = 'flex';
+            document.getElementById('login-password').value = '';
+            views.forEach(v => document.getElementById('view-' + v)?.classList.add('hidden'));
+        }
+
+        // --- 4. RENDER FUNGSI HALAMAN ---
+        function loadDashboard() {
+            document.getElementById('stat-berita').innerText = mockDB.berita.length;
+            document.getElementById('stat-spmb').innerText = mockDB.spmb.length;
+            document.getElementById('stat-uang').innerText = "Rp 3.500.000"; // Dari mock sebelumnya
+            
+            // Render Pengumuman Aktif
+            const pgHTML = mockDB.pengumuman.status === 'Aktif' 
+                ? `<div class="flex items-center gap-3"><i class="fas fa-bell text-blue-500 text-2xl"></i><div><h4 class="font-bold text-slate-800">${mockDB.pengumuman.judul}</h4><span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold uppercase mt-1 inline-block">Sedang Tampil di Web</span></div></div>`
+                : `<p class="text-sm text-slate-500 italic">Tidak ada pengumuman pop-up aktif.</p>`;
+            document.getElementById('dashboard-pengumuman').innerHTML = pgHTML;
+
+            // Render Logs
+            let logHTML = '';
+            mockDB.log.forEach(l => {
+                logHTML += `<div class="flex gap-3 items-start border-l-2 border-slate-200 pl-3 pb-2"><span class="text-xs font-bold text-slate-400 w-12 shrink-0">${l.waktu}</span><p class="text-sm text-slate-600 leading-tight">${l.aksi}</p></div>`;
+            });
+            document.getElementById('dashboard-logs').innerHTML = logHTML;
+        }
+
+        function loadBerita() {
+            let html = '';
+            mockDB.berita.forEach(b => {
+                const badgeStatus = b.status === 'Publish' ? 'bg-green-100 text-green-700' : 'bg-slate-200 text-slate-600';
+                html += `<tr>
+                    <td class="font-bold text-slate-500">${b.id}</td>
+                    <td class="font-bold text-slate-800">${b.judul}</td>
+                    <td>${b.kategori}</td>
+                    <td class="text-slate-500 text-sm">${b.tgl}</td>
+                    <td><span class="${badgeStatus} px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase">${b.status}</span></td>
+                    <td class="text-center">
+                        <button class="btn-icon edit" title="Edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn-icon delete" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById('table-berita-body').innerHTML = html;
+        }
+
+        function loadSPMB() {
+            let html = '';
+            mockDB.spmb.forEach(s => {
+                const badgeStatus = s.status === 'Diterima' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700';
+                html += `<tr>
+                    <td class="font-bold text-slate-500">#${s.urut}</td>
+                    <td class="font-bold text-slate-800">${s.nama}</td>
+                    <td class="text-slate-500 text-sm">${s.asal}</td>
+                    <td><span class="${badgeStatus} px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase">${s.status}</span></td>
+                    <td class="text-center">
+                        <button class="btn-icon view" title="Lihat Berkas"><i class="fas fa-file-alt"></i></button>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById('table-spmb-body').innerHTML = html;
+        }
+
+        // --- 5. FUNGSI EDITOR & UTILITAS ---
+        function initEditor() {
+            if(!ckEditorInstance && document.getElementById('editor-container')) {
+                ClassicEditor.create(document.querySelector('#editor-container'), {
+                    toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote']
+                }).then(editor => { ckEditorInstance = editor; }).catch(err => console.error(err));
+            }
+        }
+
+        function openModalBerita() {
+            document.getElementById('form-berita-judul').value = '';
+            if(ckEditorInstance) ckEditorInstance.setData('');
+            document.getElementById('modal-berita').classList.add('active');
+        }
+
+        function saveBerita() {
+            const judul = document.getElementById('form-berita-judul').value;
+            if(!judul) return alert("Judul tidak boleh kosong!");
+            
+            document.getElementById('loader').classList.remove('hidden');
+            document.getElementById('loader-text').innerText = "Menyimpan Artikel...";
+            
+            setTimeout(() => {
+                // Tambah data ke Mock DB
+                mockDB.berita.unshift({
+                    id: "BRT-00" + (mockDB.berita.length + 1),
+                    judul: judul, kategori: document.getElementById('form-berita-kategori').value,
+                    tgl: new Date().toLocaleDateString('id-ID'),
+                    status: document.getElementById('form-berita-publish').checked ? "Publish" : "Draft"
+                });
+                
+                document.getElementById('loader').classList.add('hidden');
+                closeModal('modal-berita');
+                loadBerita();
+                loadDashboard(); // Update stats
+            }, 800);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.toggle('hidden');
+        }
+
+        function startRealtimeClock() {
+            setInterval(() => {
+                const now = new Date();
+                document.getElementById('realtime-clock').innerText = now.toLocaleTimeString('id-ID');
+            }, 1000);
+        }
+
+        // Check sesi saat dimuat
+        window.onload = function() {
+            if(adminToken) {
+                document.getElementById('view-login').style.display = 'none';
+                startRealtimeClock();
+                switchView('dashboard');
+                initEditor();
+            }
+        };
+    </script>
+</body>
+</html>

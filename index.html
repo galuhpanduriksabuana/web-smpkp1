@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP KP 1 Baleendah | Website Resmi</title>
+    <meta name="description" content="Website Resmi SMP KP 1 Baleendah - Menjadi institusi pendidikan yang unggul dan berprestasi.">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* DESIGN SYSTEM VARIABLES */
+        :root {
+            --primary-color: #1E3A8A; /* Navy */
+            --secondary-color: #2563EB; /* Bright Blue */
+            --accent-color: #F59E0B; /* Amber/Gold */
+            --bg-light: #F8FAFC;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Typography & Colors Utilities */
+        .text-primary-custom { color: var(--primary-color) !important; }
+        .text-accent { color: var(--accent-color) !important; }
+        .bg-primary-custom { background-color: var(--primary-color) !important; }
+        .bg-accent { background-color: var(--accent-color) !important; }
+
+        /* Buttons */
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 10px 24px;
+            transition: all 0.3s ease;
+        }
+        .btn-accent:hover {
+            background-color: #D97706;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-outline-primary-custom {
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 8px 24px;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-primary-custom:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Navbar Custom */
+        .navbar-custom {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-custom.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: rgba(30, 58, 138, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .navbar-dark .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+        .navbar-dark .navbar-nav .nav-link:hover, .navbar-dark .navbar-nav .nav-link.active {
+            color: var(--accent-color);
+        }
+
+        /* Hero Slider */
+        .hero-carousel .carousel-item {
+            height: 100vh;
+            min-height: 600px;
+            background: #000;
+        }
+        .hero-carousel .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            opacity: 0.5;
+        }
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        /* Card Custom */
+        .card-custom {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .card-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+        }
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .card-custom:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Loader API Placeholder */
+        .skeleton-loader {
+            animation: skeleton-loading 1s linear infinite alternate;
+            background-color: #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        @keyframes skeleton-loading {
+            0% { background-color: #e2e8f0; }
+            100% { background-color: #cbd5e1; }
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding-top: 60px;
+        }
+        .footer a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; }
+        .footer a:hover { color: var(--accent-color); }
+        .footer-bottom { background-color: #172b66; padding: 20px 0; margin-top: 40px; font-size: 14px; }
+
+        /* Floating WhatsApp */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+        .wa-float:hover { transform: scale(1.1); color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR STICKY -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold gap-2" href="#" id="ui-brand-nama">
+                <div class="bg-white text-primary-custom rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 40px; height: 40px;">KP</div>
+                Memuat...
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profil">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#akademik">Akademik</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#berita">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+                    <li class="nav-item d-none d-lg-block ms-3">
+                        <a class="btn btn-accent px-4 py-2" href="#">Daftar SPMB</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- POP-UP PENGUMUMAN (MODAL) DINAMIS -->
+    <div class="modal fade" id="announcementModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                <div class="modal-header bg-primary-custom text-white border-0 py-3">
+                    <h5 class="modal-title fw-bold" id="modalAnnounceTitle">
+                        <i class="bi bi-megaphone-fill text-accent me-2"></i> Pengumuman
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 text-center">
+                    <img src="" class="img-fluid d-none" alt="Pengumuman" id="modalAnnounceImg">
+                    <div class="p-4">
+                        <h4 class="fw-bold text-dark" id="modalAnnounceHeading">Memuat informasi...</h4>
+                        <p class="text-muted text-sm mt-2" id="modalAnnounceText"></p>
+                        <button class="btn btn-accent w-100 mt-3" data-bs-dismiss="modal">Tutup & Lanjutkan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SLIDER DINAMIS -->
+    <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel">
+        <div class="carousel-indicators" id="heroIndicators">
+            <!-- Indikator akan diisi API -->
+        </div>
+        <div class="carousel-inner" id="heroSliderContainer">
+            <!-- Slide akan diisi API -->
+            <div class="carousel-item active bg-dark">
+                <div class="hero-content">
+                    <div class="spinner-border text-accent mb-3" role="status" style="width: 3rem; height: 3rem;"></div>
+                    <h2 class="text-white">Menghubungkan ke Server...</h2>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- SAMBUTAN KEPALA SEKOLAH -->
+    <section class="py-5" id="profil">
+        <div class="container py-5">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-5 text-center" data-aos="fade-right">
+                    <div class="position-relative d-inline-block">
+                        <img src="https://placehold.co/400x500/cbd5e1/1F2937?text=Foto+Kepsek" class="img-fluid rounded-4 shadow-lg" alt="Kepala Sekolah" id="ui-kepsek-img">
+                        <div class="position-absolute bottom-0 end-0 bg-accent text-white p-3 rounded-4 shadow translate-middle-x mb-n3">
+                            <h6 class="mb-0 fw-bold" id="ui-kepsek-nama">Memuat...</h6>
+                            <small>Kepala Sekolah</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <h6 class="text-accent fw-bold text-uppercase tracking-wider">Sambutan Kepala Sekolah</h6>
+                    <h2 class="fw-bold text-primary-custom mb-4" id="ui-welcome-title">Selamat Datang di Portal Digital Kami</h2>
+                    <div id="ui-welcome-text">
+                        <p class="text-muted skeleton-loader" style="height: 20px; width: 100%; margin-bottom: 10px;"></p>
+                        <p class="text-muted skeleton-loader" style="height: 20px; width: 80%;"></p>
+                    </div>
+                    <a href="#" class="btn btn-outline-primary-custom mt-3">Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTIK SEKOLAH DINAMIS -->
+    <section class="py-5 bg-primary-custom text-white position-relative">
+        <div class="container">
+            <div class="row text-center gy-4" id="statsContainer">
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="bi bi-mortarboard display-4 text-accent mb-3 d-block"></i>
+                    <h2 class="display-5 fw-bold mb-0 count-up" data-target="850">0</h2>
+                    <p class="text-white-50">Siswa Aktif</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="bi bi-person-video3 display-4 text-accent mb-3 d-block"></i>
+                    <h2 class="display-5 fw-bold mb-0 count-up" data-target="45">0</h2>
+                    <p class="text-white-50">Guru & Tendik</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="bi bi-trophy display-4 text-accent mb-3 d-block"></i>
+                    <h2 class="display-5 fw-bold mb-0 count-up" data-target="120">0</h2>
+                    <p class="text-white-50">Prestasi Diraih</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="bi bi-activity display-4 text-accent mb-3 d-block"></i>
+                    <h2 class="display-5 fw-bold mb-0 count-up" data-target="12">0</h2>
+                    <p class="text-white-50">Ekstrakurikuler</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BERITA TERBARU (DIRENDER OLEH API) -->
+    <section class="py-5 bg-light" id="berita">
+        <div class="container py-5">
+            <div class="row mb-5 align-items-end">
+                <div class="col-md-8">
+                    <h6 class="text-accent fw-bold text-uppercase">Informasi Terkini</h6>
+                    <h2 class="fw-bold text-primary-custom mb-0">Berita & Artikel Sekolah</h2>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a href="#" class="btn btn-outline-primary-custom">Lihat Semua Berita</a>
+                </div>
+            </div>
+
+            <div class="row gy-4">
+                <!-- Sisi Kiri: Tempat API menyuntikkan berita -->
+                <div class="col-lg-8">
+                    <div class="row gy-4" id="api-berita-container">
+                        <!-- SKELETON LOADER (Menunggu API) -->
+                        <div class="col-md-6">
+                            <div class="card card-custom h-100 border-0 p-3">
+                                <div class="skeleton-loader mb-3" style="height: 200px; border-radius: 1rem;"></div>
+                                <div class="skeleton-loader mb-2" style="height: 20px; width: 50%;"></div>
+                                <div class="skeleton-loader mb-2" style="height: 30px; width: 100%;"></div>
+                                <div class="skeleton-loader" style="height: 60px; width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card card-custom h-100 border-0 p-3">
+                                <div class="skeleton-loader mb-3" style="height: 200px; border-radius: 1rem;"></div>
+                                <div class="skeleton-loader mb-2" style="height: 20px; width: 50%;"></div>
+                                <div class="skeleton-loader mb-2" style="height: 30px; width: 100%;"></div>
+                                <div class="skeleton-loader" style="height: 60px; width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Papan Agenda -->
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="bg-white rounded-4 shadow-sm border border-light p-4 h-100">
+                        <h4 class="fw-bold text-primary-custom border-bottom pb-3 mb-4"><i class="bi bi-calendar-event me-2 text-accent"></i> Agenda Mendatang</h4>
+                        
+                        <div class="d-flex mb-4">
+                            <div class="bg-primary-custom text-white text-center rounded-3 p-2 me-3 shadow-sm" style="min-width: 60px;">
+                                <div class="fs-5 fw-bold">15</div><div class="small">Jul</div>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Rapat Wali Murid Kelas VII</h6>
+                                <p class="text-muted small mb-0"><i class="bi bi-clock me-1"></i> 08:00 - Selesai</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex mb-4">
+                            <div class="bg-primary-custom text-white text-center rounded-3 p-2 me-3 shadow-sm" style="min-width: 60px;">
+                                <div class="fs-5 fw-bold">20</div><div class="small">Jul</div>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Masa Pengenalan (MPLS)</h6>
+                                <p class="text-muted small mb-0"><i class="bi bi-clock me-1"></i> 07:00 - 13:00</p>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline-secondary w-100 mt-2 border-dashed">Lihat Semua Kalender</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-lg-4 pe-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <div class="bg-white text-primary-custom rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 45px; height: 45px; font-size:18px;">KP</div>
+                        <h4 class="fw-bold mb-0 text-white" id="footer-nama">Memuat...</h4>
+                    </div>
+                    <p class="text-white-50 text-sm">Menjadi lembaga pendidikan yang unggul dalam IPTEK, berlandaskan IMTAQ, serta berbudaya lingkungan.</p>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="fw-bold mb-4 text-white">Hubungi Kami</h5>
+                    <ul class="list-unstyled text-white-50 small">
+                        <li class="mb-3 d-flex align-items-start"><i class="bi bi-geo-alt-fill text-accent me-3 mt-1 fs-6"></i> Jl. Adipati Agung No. 32, Baleendah</li>
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-telephone-fill text-accent me-3 fs-6"></i> (022) 5940412</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom text-center text-white-50 mt-5">
+            <div class="container">
+                <p class="mb-0">&copy; <span id="currentYear">2026</span> SMP KP 1 Baleendah. Ditenagai oleh Google Apps Script.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Libraries JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- API INTEGRATION ENGINE (TAHAP 8) -->
+    <script>
+        // 1. KONFIGURASI API
+        // Ganti URL ini nanti dengan Web App URL yang Anda dapatkan di Tahap 6.
+        const API_BASE_URL = "https://script.google.com/macros/s/AKfycbxYv7liPlUyBD_uL6azG99XJ2s8ClZ-3ls6edQm8SCdbZHEqjRt7uCyBbUj80wIUFMt/exec"; 
+        
+        // 2. SISTEM FETCH DATA (Dengan dukungan Mock API jika belum terkoneksi)
+        async function fetchAPI(actionName) {
+            try {
+                // Jika URL belum diisi/di-deploy, kita berikan data Mock (Palsu) 
+                // agar desain tetap berjalan dan bisa di-preview dengan cantik.
+                if (API_BASE_URL.includes("URL_GOOGLE_APPS_SCRIPT")) {
+                    return await simulateMockServer(actionName);
+                }
+
+                // KODE PRODUKSI (Akan berjalan saat URL diset)
+                const response = await fetch(`${API_BASE_URL}?action=${actionName}`);
+                if (!response.ok) throw new Error("Gagal mengambil data dari server");
+                
+                const json = await response.json();
+                return json.data; 
+
+            } catch (error) {
+                console.error("API Error:", error);
+                return null;
+            }
+        }
+
+        // 3. FUNGSI RENDER TAMPILAN (Menyuntikkan data JSON ke HTML)
+        
+        // A. Render Pengaturan Dasar (Nama Sekolah & Profil)
+        async function loadSettings() {
+            const settings = await fetchAPI("getSettings");
+            if (settings) {
+                document.getElementById('ui-brand-nama').innerHTML = `<div class="bg-white text-primary-custom rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 40px; height: 40px;">KP</div> ${settings.nama_sekolah}`;
+                document.getElementById('footer-nama').innerText = settings.nama_sekolah;
+                document.getElementById('ui-kepsek-nama').innerText = settings.kepala_sekolah || "Sutisna, S.Pd";
+                
+                document.getElementById('ui-welcome-text').innerHTML = `
+                    <p class="text-muted" style="line-height: 1.8;">Puji syukur senantiasa kita panjatkan ke hadirat Tuhan Yang Maha Esa. Di era digitalisasi ini, kami berkomitmen untuk terus berinovasi dan memberikan pelayanan pendidikan terbaik.</p>
+                `;
+            }
+        }
+
+        // B. Render Pop-up Pengumuman
+        async function loadPengumuman() {
+            const pengumuman = await fetchAPI("getPengumumanAktif");
+            if (pengumuman && pengumuman.Status_Tampil === "Aktif") {
+                // Tunggu 1 detik agar tidak kaget, lalu munculkan pop-up
+                setTimeout(() => {
+                    document.getElementById('modalAnnounceHeading').innerText = pengumuman.Judul;
+                    document.getElementById('modalAnnounceText').innerText = pengumuman.Isi_Singkat;
+                    
+                    if (pengumuman.URL_Gambar_Poster) {
+                        const imgEl = document.getElementById('modalAnnounceImg');
+                        imgEl.src = pengumuman.URL_Gambar_Poster;
+                        imgEl.classList.remove('d-none');
+                    }
+                    
+                    const announceModal = new bootstrap.Modal(document.getElementById('announcementModal'));
+                    announceModal.show();
+                }, 1000);
+            }
+        }
+
+        // C. Render Hero Slider
+        async function loadSlider() {
+            const sliders = await fetchAPI("getSlider");
+            const container = document.getElementById('heroSliderContainer');
+            const indicators = document.getElementById('heroIndicators');
+            
+            if (sliders && sliders.length > 0) {
+                container.innerHTML = "";
+                indicators.innerHTML = "";
+
+                sliders.forEach((slide, index) => {
+                    const isActive = index === 0 ? "active" : "";
+                    
+                    // Render Indicators
+                    indicators.innerHTML += `<button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="${index}" class="${isActive}"></button>`;
+                    
+                    // Render Slide Content
+                    container.innerHTML += `
+                    <div class="carousel-item ${isActive}">
+                        <img src="${slide.URL_Gambar}" alt="Banner ${index}">
+                        <div class="hero-content">
+                            <h1 class="display-3 fw-bold mb-3" data-aos="fade-up">${slide.Judul_Teks}</h1>
+                            <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">${slide.Sub_Judul}</p>
+                            <div data-aos="fade-up" data-aos-delay="400">
+                                <a href="${slide.URL_Tombol || '#'}" class="btn btn-accent btn-lg">${slide.Teks_Tombol || 'Lihat Info'}</a>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+            }
+        }
+
+        // D. Render Berita Terbaru
+        async function loadBerita() {
+            const beritaList = await fetchAPI("getBerita");
+            const container = document.getElementById('api-berita-container');
+            
+            if (beritaList && beritaList.length > 0) {
+                container.innerHTML = ""; // Bersihkan Skeleton Loader
+                
+                // Ambil maksimal 2 berita terbaru untuk di beranda
+                const terbaru = beritaList.slice(0, 2);
+                
+                terbaru.forEach((berita, index) => {
+                    const delay = index * 100;
+                    container.innerHTML += `
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="${delay}">
+                        <div class="card card-custom h-100">
+                            <div class="card-img-wrapper position-relative">
+                                <span class="badge bg-accent position-absolute top-0 start-0 m-3 z-3 shadow-sm">${berita.Kategori}</span>
+                                <img src="${berita.URL_Gambar}" alt="${berita.Judul}">
+                            </div>
+                            <div class="card-body p-4 flex-column d-flex">
+                                <small class="text-muted mb-2"><i class="bi bi-calendar3 me-1"></i> ${berita.Tanggal_Publish}</small>
+                                <h5 class="card-title fw-bold text-primary-custom">${berita.Judul}</h5>
+                                <p class="card-text text-muted small flex-grow-1">${berita.Isi_HTML.substring(0, 100)}...</p>
+                                <a href="berita-detail.html?slug=${berita.Slug}" class="text-secondary fw-bold text-decoration-none mt-2">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                
+                // Refresh modul animasi karena ada elemen DOM baru
+                AOS.refresh();
+            }
+        }
+
+        // 4. TRIGGER SEMUA FUNGSI SAAT WEB DIBUKA
+        document.addEventListener("DOMContentLoaded", () => {
+            // A. Inisialisasi UI Dasar
+            document.getElementById("currentYear").innerText = new Date().getFullYear();
+            
+            AOS.init({ once: true, offset: 50, duration: 800 });
+
+            const navbar = document.getElementById("mainNav");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 50) navbar.classList.add("scrolled");
+                else navbar.classList.remove("scrolled");
+            });
+
+            // B. Eksekusi Pengambilan Data dari API (Paralel agar cepat)
+            loadSettings();
+            loadSlider();
+            loadBerita();
+            loadPengumuman();
+
+            // C. Logika Counter Statistik
+            const counters = document.querySelectorAll('.count-up');
+            const speed = 200;
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText.replace('+', '');
+                    const inc = target / speed;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target + "+";
+                    }
+                };
+                let observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        updateCount(); observer.disconnect();
+                    }
+                });
+                observer.observe(counter);
+            });
+        });
+
+        // =====================================================================
+        // MOCK SERVER (HANYA UNTUK KEPERLUAN PREVIEW SEBELUM ADA URL API)
+        // Fungsi ini akan dihapus jika API_BASE_URL sudah diisi yang asli.
+        // =====================================================================
+        function simulateMockServer(action) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    let mockResponse = null;
+                    if (action === "getSettings") {
+                        mockResponse = { nama_sekolah: "SMP KP 1 Baleendah", kepala_sekolah: "Sutisna, S.Pd" };
+                    } else if (action === "getPengumumanAktif") {
+                        mockResponse = { Status_Tampil: "Aktif", Judul: "Pendaftaran Gelombang 1 Dibuka!", Isi_Singkat: "Dapatkan potongan biaya masuk khusus untuk 50 pendaftar pertama tahun ajaran 2026/2027.", URL_Gambar_Poster: "https://placehold.co/600x400/2563EB/ffffff?text=INFO+SPMB" };
+                    } else if (action === "getSlider") {
+                        mockResponse = [
+                            { URL_Gambar: "https://placehold.co/1920x1080/1E3A8A/ffffff?text=Gedung+Sekolah", Judul_Teks: "Membentuk Karakter & Prestasi", Sub_Judul: "Lingkungan belajar modern untuk masa depan cemerlang.", Teks_Tombol: "Profil Kami", URL_Tombol: "#profil" },
+                            { URL_Gambar: "https://placehold.co/1920x1080/2563EB/ffffff?text=Fasilitas+Lengkap", Judul_Teks: "Fasilitas Modern & Terlengkap", Sub_Judul: "Didukung sarana prasarana yang memadai.", Teks_Tombol: "Lihat Galeri", URL_Tombol: "#galeri" }
+                        ];
+                    } else if (action === "getBerita") {
+                        mockResponse = [
+                            { Kategori: "Akademik", URL_Gambar: "https://placehold.co/600x400/e2e8f0/475569?text=Ujian+CBT", Tanggal_Publish: "10 Jul 2026", Judul: "Pelaksanaan Ujian Berbasis CBT", Isi_HTML: "Ujian semester tahun ini sepenuhnya menggunakan sistem Computer Based Test untuk mendukung literasi...", Slug: "ujian-cbt-2026" },
+                            { Kategori: "Prestasi", URL_Gambar: "https://placehold.co/600x400/e2e8f0/475569?text=Juara+Pramuka", Tanggal_Publish: "05 Jul 2026", Judul: "Tim Pramuka Juara Umum", Isi_HTML: "Keberhasilan luar biasa diraih oleh tim inti Pramuka dalam perlombaan Lomba Tingkat (LT) III tahun ini...", Slug: "pramuka-juara" }
+                        ];
+                    }
+                    resolve(mockResponse);
+                }, 800); // Simulasi delay internet 800ms
+            });
+        }
+    </script>
+</body>
+</html>
